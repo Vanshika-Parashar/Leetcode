@@ -1,26 +1,25 @@
 class Solution {
     public void sortColors(int[] nums) {
-        //Dutch Natinal Flag Algorithm
-        int lo=0;
-        int hi=nums.length-1;
-        int mid=0;
-        while(mid<=hi){
+        int low=0,mid=0,high=nums.length;
+        while(mid<=high-1){
             if(nums[mid]==0){
                 int temp=nums[mid];
-                nums[mid]=nums[lo];
-                nums[lo]=temp;
-                lo++;
+                nums[mid]=nums[low];
+                nums[low]=temp;
+                low++;
                 mid++;
-            }else if(nums[mid]==1){
+        
+            }
+            else if(nums[mid]==1){
                 mid++;
-            }else{
+            }
+            else{
                 int temp=nums[mid];
-                nums[mid]=nums[hi];
-                nums[hi]=temp;
-                hi--;
+                nums[mid]=nums[high-1];
+                nums[high-1]=temp;
+             
+                high--;
             }
         }
-
-        
     }
 }
