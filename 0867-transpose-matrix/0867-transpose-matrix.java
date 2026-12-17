@@ -14,12 +14,10 @@ class Solution {
         }
         else{
             for(int i=0;i<m;i++){
-                for(int j=0;j<n;j++){
-                    if(i<=j){
-                        int t=grid[i][j];
-                        grid[i][j]=grid[j][i];
-                        grid[j][i]=t;
-                    }
+                for(int j=i+1;j<n;j++){
+                    int t=grid[i][j];
+                    grid[i][j]=grid[j][i];
+                    grid[j][i]=t;
                 }
             }
         }
