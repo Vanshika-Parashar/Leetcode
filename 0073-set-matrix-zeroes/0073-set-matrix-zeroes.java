@@ -1,28 +1,39 @@
 class Solution {
-    public void setZeroes(int[][] a) {
-        int m=a.length;
-        int n=a[0].length;
-        int [][] help=new int[m][n];
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                help[i][j]=a[i][j];
-            }
+    public void setZeroes(int[][] grid) {
+        int m=grid.length;
+        int n=grid[0].length;
+        boolean fr=false;
+        boolean fc=false;
+        for (int i=0;i<m;i++){
+            if(grid[i][0]==0)fc=true;
         }
-        for(int i=0;i<m;i++){
-            for(int j=0;j<n;j++){
-                if(help[i][j]==0){
-                    for(int k=0;k<m;k++){
-                        a[k][j]=0;
-                    }
-                    for(int k=0;k<n;k++){
-                        a[i][k]=0;
-                    }
+        for(int j=0;j<n;j++){
+            if(grid[0][j]==0)fr=true;
+        }
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+                if(grid[i][j]==0){
+                    grid[i][0]=0;
+                    grid[0][j]=0;
                 }
             }
         }
-        
-        
-
-        
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+                if(grid[i][0]==0 || grid[0][j]==0){
+                    grid[i][j]=0;
+                }
+            }
+        }
+        if(fc){
+            for(int i=0;i<m;i++){
+                grid[i][0]=0;
+            }
+        }
+        if(fr){
+            for(int j=0;j<n;j++){
+                grid[0][j]=0;
+            }
+        }
     }
 }
