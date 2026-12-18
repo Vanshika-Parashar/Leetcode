@@ -1,49 +1,50 @@
 class Solution {
-    public List<Integer> spiralOrder(int[][] matrix) {
-        //pattern is printing in right->bottom->left->top
-        int n=matrix.length;//row
-        int m=matrix[0].length;//column
-        ArrayList<Integer>ans=new ArrayList<>();
-        int top=0;
-        int left=0;
-        int right=m-1;
-        int bottom=n-1;
-        while (top<=bottom && left<=right){
-
-        
-            //right
-            for(int i =left;i<=right;i++){
-                ans.add(matrix[top][i]);
-                
-
+    public List<Integer> spiralOrder(int[][] grid) {
+        int m=grid.length;
+        int n=grid[0].length;
+        int sr=0;
+        int sc=0;
+        int er=m-1;
+        int ec=n-1;
+        int i=0;
+        int j=0;
+        List<Integer>list=new ArrayList<>();
+        while(sr<=er && sc <=ec){
+            i=sr;
+            j=sc;
+            while(j<=ec){
+                list.add(grid[i][j]);
+                j++;
             }
-            top++;
-            //bottom
-            for(int i=top;i<=bottom;i++){
-                ans.add(matrix[i][right]);
-                
+            sr++;
+            i=sr;
+            j=ec;
+            while(i<=er){
+                list.add(grid[i][j]);
+                i++;
             }
-            right--;
-            //left
-            if(top<=bottom){
-                for(int i=right;i>=left;i--){
-                ans.add(matrix[bottom][i]);
-                
-            }
-            bottom--;
-
-            }
-            
-            //top
-            if(left<=right){
-                for(int i=bottom;i>=top;i--){
-                    ans.add(matrix[i][left]);
-                
+            ec--;
+            if(sr<=er){
+                j=ec;
+                i=er;
+                while(j>=sc){
+                    list.add(grid[i][j]);
+                    j--;
                 }
-                left++;
+                er--;
             }
+            if(sc<=ec){
+                i=er;
+                j=sc;
+                while(i>=sr){
+                    list.add(grid[i][j]);
+                    i--;
+                }
+            }
+            sc++;
+
         }
-        return ans;
+        return list;
         
     }
 }
