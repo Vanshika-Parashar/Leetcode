@@ -4,15 +4,10 @@ class Solution {
         int max=0;
         int price=prices[0];
         for(int i=1;i<n;i++){
-            if(prices[i]<price){
-                price=prices[i];
-            }else{
-                 max=Math.max(prices[i]-price,max);
-            }
-            
-           
-            
-        }
+           int profit=prices[i]-price;
+           max=Math.max(profit,max);
+           if(prices[i]<price)price=prices[i];
+           }
         return max;
     }
 }
