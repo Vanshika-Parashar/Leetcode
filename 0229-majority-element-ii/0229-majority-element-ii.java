@@ -1,16 +1,18 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-       int thresh=nums.length/3;
-       HashMap<Integer,Integer>map=new HashMap<>();
-       for(int i:nums){
-        map.put(i,map.getOrDefault(i,0)+1);
-       }
-       List<Integer>ans=new ArrayList<>();
-       for(int i:map.keySet()){
-        if(map.get(i)>thresh){
-            ans.add(i);
+        int n=nums.length;
+        int n2=n/3;
+        List<Integer>list=new ArrayList<>();
+        HashMap<Integer,Integer>map=new HashMap<>();
+        for(int i:nums){
+            map.put(i,map.getOrDefault(i,0)+1);
         }
-       }
-       return ans;
+        for(int i:map.keySet()){
+            int freq=map.get(i);
+            if(freq>n2){
+                list.add(i);
+            }
+        }
+        return list;
     }
 }
