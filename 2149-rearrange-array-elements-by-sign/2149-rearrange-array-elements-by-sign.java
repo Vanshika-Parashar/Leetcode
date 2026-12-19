@@ -1,20 +1,32 @@
 class Solution {
     public int[] rearrangeArray(int[] nums) {
         int n=nums.length;
-        int []ans=new int[n];
-        int pos=0;
-        int neg=1;
-        for(int i:nums){
-            if(i>0 ){
-                ans[pos]=i;
-                pos+=2;
-            }
-            else{
-                ans[neg]=i;
-                neg+=2;
+        int[]pos=new int[n/2];
+        int[]neg=new int[n/2];
+        int k=0;
+        for(int i=0;i<n;i++){
+            if(nums[i]>0){
+                pos[k]=nums[i];
+                k++;
             }
         }
-        return ans;
-        
+        k=0;
+        for(int i=0;i<n;i++){
+            if(nums[i]<0){
+                neg[k]=nums[i];
+                k++;
+            }
+        }
+        k=0;
+        for(int i=0;i<pos.length;i++){
+            nums[k]=pos[i];
+            k+=2;
+        }
+        k=1;
+        for(int i=0;i<pos.length;i++){
+            nums[k]=neg[i];
+            k+=2;
+        }
+        return nums;
     }
 }
