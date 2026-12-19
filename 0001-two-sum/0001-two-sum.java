@@ -1,16 +1,21 @@
 class Solution {
-    public int[] twoSum(int[] nums, int k) {
-        HashMap<Integer,Integer>map=new HashMap<>();
-        int[]ans={-1,-1};
-        for(int i=0;i<nums.length;i++){
-            int sub=k-nums[i];
-            if(map.containsKey(sub)){
-                ans[0]=i;
-                ans[1]=map.get(sub);
-                return ans;
-            }else{
-                map.put(nums[i],i);
-                
+    public int[] twoSum(int[] nums, int target) {
+        int n=nums.length;
+        ArrayList<Integer>list=new ArrayList<>();
+        for(int i:nums){
+            list.add(i);
+
+        }
+        int[]ans=new int[2];
+        for(int i=0;i<n;i++){
+            int sub=target-nums[i];
+            if(list.contains(sub)){
+                int idx=list.indexOf(sub);
+                if(i!=idx){
+                    ans[0]=i;
+                    ans[1]=idx;
+                    break;
+                }
             }
         }
         return ans;
